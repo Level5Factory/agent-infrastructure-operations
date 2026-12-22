@@ -50,7 +50,6 @@ A kind that is added must go into both forms. A new push to a pull request ends 
 - **Private repositories are left out**, because GitHub bills each minute there. The jobs are skipped, and the session of the agent that wrote the change reviews it, with the settings in `land.toml`. The same goes for a review that did not happen, for example because the API credit is used up: the job fails then, and a session steps in.
 - **No kind of file waits for a person**, unless the caller names it under `by-hand`.
 - **It names its own checks when it looks after this repository**, because nobody calls it then.
-
 - **A change to a workflow, a lockfile or the rules for agents gets the strongest model**, because no person looks at it any more.
 
 ## branch-cleanup.yml
