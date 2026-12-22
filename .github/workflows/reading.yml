@@ -22,6 +22,7 @@ jobs:
     if: ${{ github.event.repository.visibility == 'public' }} # GitHub bills each minute in a private one
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    concurrency: reading # two at once would cost twice as much and write to the same issues
     permissions:
       contents: read
       issues: write # what it finds goes into one issue for each question
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@0d871853e90161ef50e1a834ea5f317d723fc188
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@df8d452f915e981eadeb388c1d9586ffe09b2965
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           task: | # in one step, so that the second question finds the files in the cache
