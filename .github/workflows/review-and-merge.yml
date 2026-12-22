@@ -1,5 +1,5 @@
 # Claude reviews a pull request, and it merges once the review and every named check pass.  Other repositories call it, and
-# it also looks after this one, where nothing names a check, so a person merges.
+# it also looks after this one.  In a private repository it does nothing, and the agents' sessions do it: see the README.
 # common/docs/review-and-merge.md says what happens to which pull request.
 name: review and merge
 
@@ -11,9 +11,9 @@ on:
         type: string
         default: ""
       by-hand:
-        description: More files that only a person may merge a change to, one pattern on each line.
+        description: Files that only a person may merge a change to, one pattern on each line. `default` stands for what runs checks, pins packages or tells agents how to work.
         type: string
-        default: ""
+        default: none
       spec:
         description: Files that say what the software must do, for the reviewer, one pattern on each line.
         type: string
@@ -21,7 +21,11 @@ on:
       max-tokens:
         description: How many tokens a review may read and write in all. A change that is too large for that is not reviewed, and costs nothing.
         type: string
-        default: "100000"
+        default: "400000"
+      private:
+        description: Whether to review here in a private repository too, where GitHub bills every minute. Otherwise the agents' sessions review there.
+        type: boolean
+        default: false
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         description: A token for a Claude subscription. Give this or the other one.
@@ -40,10 +44,22 @@ concurrency:
   group: review-and-merge-${{ github.event.pull_request.number }}${{ github.event.pull_request.draft && '-draft' || '' }}
   cancel-in-progress: true
 
+env:
+  OWN: | # the checks of this repository, which nobody names when it looks after itself
+    build: build
+    types: types
+    tests: tests
+    lint: lint
+    secrets: secrets
+    security: security
+
 jobs:
   review:
     # a pull request from a fork gets no secrets, so a person reviews it
-    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: >-
+      !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (inputs.private || !github.event.repository.private)
     runs-on: ubuntu-latest
     timeout-minutes: 50 # 20 of them may go by before all checks have finished
     permissions:
@@ -57,22 +73,23 @@ jobs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
       # no review where a check has failed
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@09bc22397dc12bf5891a4b2a1e646bec25b344fb
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@b5f99cfb3abb35a02208ffcc3a860d418ae76f2f
         with:
           only-wait: true
-          checks: ${{ inputs.checks }}
+          checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
           patience: "1200"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@09bc22397dc12bf5891a4b2a1e646bec25b344fb
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@b5f99cfb3abb35a02208ffcc3a860d418ae76f2f
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           spec: ${{ inputs.spec }}
-          max-tokens: ${{ inputs.max-tokens || '100000' }} # nothing gives it when this repository looks after itself
+          careful-model: claude-fable-5-2 # the strongest one, for changes that no person looks at any more
+          max-tokens: ${{ inputs.max-tokens || '400000' }} # nothing gives it when this repository looks after itself
           # what is on the main branch there was reviewed there
           trusted: |
             Level5Factory/common-agent-infrastructure-operations
@@ -92,8 +109,9 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@09bc22397dc12bf5891a4b2a1e646bec25b344fb
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@b5f99cfb3abb35a02208ffcc3a860d418ae76f2f
         with:
-          checks: ${{ inputs.checks }}
-          by-hand: ${{ inputs.by-hand }}
+          checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
+          by-hand: ${{ inputs.by-hand || 'none' }}
+          method: squash
           patience: "720"

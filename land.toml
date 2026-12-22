@@ -1,0 +1,8 @@
+# How agents review and merge in Level5Factory: https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md
+# A repository's own .github/land.toml comes before this file.
+method = "squash"
+max_lines = 0     # any size
+person = []       # no file waits for a person: green checks and a passing review are enough
+reverts = 2       # for the same issue; then a person decides
+revert_days = 90
+trusted = ["Level5Factory/common-agent-infrastructure-operations", "Level5Factory/agent-infrastructure-operations"]

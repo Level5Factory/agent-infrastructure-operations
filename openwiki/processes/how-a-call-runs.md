@@ -50,7 +50,7 @@ This shows only in a real call. So `check.yml` calls the clean-up on every pull 
 
 ## Secrets
 
-Only the review needs any, and the caller hands over each by name. A repository that does not have them still runs: the review then says that nothing was reviewed. A pull request from a fork gets no secrets, so the review does not run for it.
+Only the review needs any, and the caller hands over each by name. Without them the review fails, and says that nothing was reviewed. A pull request from a fork gets no secrets, so the review does not run for it.
 
 ## Concurrency
 
