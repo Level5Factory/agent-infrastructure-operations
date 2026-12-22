@@ -1,5 +1,5 @@
-# Deletes branches that are done with.  A repository calls it when a pull request closes and once a
-# day.  It may add .github/branch-cleanup.toml with settings of its own.
+# Deletes branches that are done with.  Other repositories call it, and it also looks after this one.  A repository may add
+# .github/branch-cleanup.toml with settings of its own.
 name: branch clean-up
 
 on:
@@ -9,6 +9,13 @@ on:
         description: List what would be deleted, and delete nothing.
         type: boolean
         default: false
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
 
 jobs:
   tidy:
@@ -28,6 +35,6 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@2b7eae15e1a152e1bdd7b8a549669a7707f28e6c
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@0fc95ed6eebc1c99e783459b1e4b2248fe734913
         with:
           dry-run: ${{ inputs.dry-run }}

@@ -1,5 +1,5 @@
-# This repository's own checks.  The clean-up runs here as a dry run, so that a pull request shows whether GitHub accepts
-# a call through this repository to the common one.
+# This repository's own checks.  The clean-up is called here as a dry run, so that a pull request shows whether GitHub
+# accepts a call through this repository to the common one.
 name: check
 
 on:

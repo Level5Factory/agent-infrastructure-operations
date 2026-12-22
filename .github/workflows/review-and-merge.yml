@@ -1,0 +1,77 @@
+# Claude reviews a pull request, and it merges once the review and every named check pass.  Other repositories call it, and
+# it also looks after this one, where nothing names a check, so a person merges.
+# common/docs/review-and-merge.md says what happens to which pull request.
+name: review and merge
+
+on:
+  workflow_call:
+    inputs:
+      checks:
+        description: "The check that covers each of build, types, tests, lint, secrets and security, as `kind: name`, one on each line. Without all six, nothing merges by itself."
+        type: string
+        default: ""
+      by-hand:
+        description: More files that only a person may merge a change to, one pattern on each line.
+        type: string
+        default: ""
+      spec:
+        description: Files that say what the software must do, for the reviewer, one pattern on each line.
+        type: string
+        default: ""
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        description: A token for a Claude subscription. Give this or the other one.
+        required: false
+      ANTHROPIC_API_KEY:
+        description: A key for the Claude API.
+        required: false
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+# a workflow that calls this one must not use the same group, or the two cancel each other
+concurrency:
+  group: review-and-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # a pull request from a fork gets no secrets, so a person reviews it
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    outputs:
+      verdict: ${{ steps.review.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: review
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@0fc95ed6eebc1c99e783459b1e4b2248fe734913
+        with:
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          spec: ${{ inputs.spec }}
+
+  merge:
+    needs: review
+    if: needs.review.outputs.verdict == 'approve'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write # so that the merge closes the issues that it names
+      pull-requests: write
+      checks: read
+      statuses: read
+    steps:
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@0fc95ed6eebc1c99e783459b1e4b2248fe734913
+        with:
+          checks: ${{ inputs.checks }}
+          by-hand: ${{ inputs.by-hand }}

@@ -4,12 +4,68 @@ The public workflows that Level5Factory's repositories call, and this organizati
 
 | Workflow | What it does | When to call it |
 | --- | --- | --- |
+| [review-and-merge.yml](.github/workflows/review-and-merge.yml) | Has Claude review a pull request, and merges it when every check passes | On a pull request |
+| [scans.yml](.github/workflows/scans.yml) | Looks for secrets, for dependencies with known holes, and for unsafe workflows | On a pull request |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
 
+They look after this repository too.
+
+## Which repository to call
+
+- **A repository of this organization calls the workflows here**, never the common repository directly. So a tool is chosen, set up and raised in one place.
+- **Anything private goes through this organization's private repository**: a workflow, a setting, a name or a rule that the public may not see. Nothing here refers to what is in it.
+
 ## Use one in a repository
 
-Say when it runs and what it may do, and call it. For the clean-up, that is `.github/workflows/branch-cleanup.yml` with:
+Say when it runs and what it may do, and call it. Give it all the permissions shown, or GitHub refuses to start it.
+
+**Review and merge**, in `.github/workflows/review-and-merge.yml`:
+
+```yaml
+name: review and merge
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  checks: read
+  statuses: read
+jobs:
+  call:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/review-and-merge.yml@main
+    with:
+      # the check that covers each kind, by the name that GitHub shows; one check may cover several
+      checks: |
+        build: test
+        types: test
+        tests: test
+        lint: lint
+        secrets: scans / secrets
+        security: scans / security
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named. That guide also lists what always waits for a person.
+
+**Scans**, in a workflow of its own or beside the repository's other checks, but not in the one above, which does not count its own jobs:
+
+```yaml
+name: scans
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scans:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/scans.yml@main
+```
+
+**Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 
 ```yaml
 name: branch clean-up
@@ -28,7 +84,7 @@ jobs:
     uses: Level5Factory/agent-infrastructure-operations/.github/workflows/branch-cleanup.yml@main
 ```
 
-For the guard:
+**Main guard**, in `.github/workflows/main-guard.yml`:
 
 ```yaml
 name: main guard
@@ -57,7 +113,7 @@ Read what changed there, then open a pull request. When it merges, every reposit
 
 ## What belongs here
 
-Public workflows that only this organization needs, and its settings for the common tools. A tool that any organization could use goes in the common repository. Anything private goes in this organization's private repository. This repository is public, and so is everything written in its issues and pull requests.
+Public workflows for this organization's repositories, and its settings for the common tools. A tool that any organization could use goes in the common repository. This repository is public, and so is everything written in its issues and pull requests.
 
 ## Licence
 
