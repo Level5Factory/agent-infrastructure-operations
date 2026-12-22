@@ -1,0 +1,42 @@
+# Claude reads a whole repository for faults, and for documentation that does not fit the code.  Other repositories call it, and
+# it also reads this one.
+name: reading
+
+on:
+  workflow_call:
+    inputs:
+      skip:
+        description: Files to leave out, one pattern on each line.
+        type: string
+        default: ""
+    secrets:
+      ANTHROPIC_API_KEY:
+        description: A key for the Claude API.
+        required: false
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  read:
+    if: ${{ github.event.repository.visibility == 'public' }} # GitHub bills each minute in a private one
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write # what it finds goes into one issue for each question
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@0d871853e90161ef50e1a834ea5f317d723fc188
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          task: | # in one step, so that the second question finds the files in the cache
+            bugs
+            docs
+          model: claude-fable-5-2 # the strongest one, because the faults that are left are the hard ones
+          skip: |
+            openwiki/.*
+            *.lock
+            ${{ inputs.skip }}

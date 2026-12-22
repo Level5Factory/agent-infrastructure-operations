@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ inputs.python-version || '3.13' }}
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@09bc22397dc12bf5891a4b2a1e646bec25b344fb
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@0d871853e90161ef50e1a834ea5f317d723fc188
         with:
           kind: ${{ matrix.kind }}
           skip: ${{ inputs.skip }}
@@ -76,7 +76,7 @@ jobs:
           python-version: ${{ inputs.python-version || '3.13' }}
       # the kinds that only read the files run first: the others can run code from the pull request.  One kind that fails
       # doesn't stop the next
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@09bc22397dc12bf5891a4b2a1e646bec25b344fb
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@0d871853e90161ef50e1a834ea5f317d723fc188
         with:
           kind: all
           skip: ${{ inputs.skip }}

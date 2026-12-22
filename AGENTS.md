@@ -6,6 +6,10 @@ This repository is public, and so is everything written in its issues and pull r
 - **Anything private goes through the organization's private repository.** Nothing here refers to what is in it.
 - **Changes come by pull request.** The [README](README.md) says what belongs here and how to raise the common tools.
 
+## Review and merge
+
+Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open after the approval, if no review came of it, or in a private repository, finish it with `land.py`, as in [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). Merge in no other way.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki

@@ -1,22 +1,61 @@
 # Agent infrastructure operations
 
-The public workflows that Level5Factory's repositories call, and this organization's settings for them. Each one runs tools from [common-agent-infrastructure-operations](https://github.com/Level5Factory/common-agent-infrastructure-operations). That repository has more tools. Only the ones that are used here are listed.
+The public workflows that Level5Factory's repositories call, how its agents review and merge, and this organization's settings for both. Each one runs tools from [common-agent-infrastructure-operations](https://github.com/Level5Factory/common-agent-infrastructure-operations). That repository has more tools. Only the ones that are used here are listed.
 
 | Workflow | What it does | When to call it |
 | --- | --- | --- |
-| [review-and-merge.yml](.github/workflows/review-and-merge.yml) | Has Claude review a pull request, and merges it when every check passes | On a pull request |
+| [review-and-merge.yml](.github/workflows/review-and-merge.yml) | In a public repository, has Claude review a pull request, and merges it when every check passes | On a pull request |
 | [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security and documentation | On a pull request, and on a push to `main` |
+| [reading.yml](.github/workflows/reading.yml) | In a public repository, has Claude read all of it for faults, and for documentation that does not fit the code | When you press its button |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
 
-They look after this repository too.
+They look after this repository too. [`land.toml`](land.toml) holds the settings for a review in an agent's session, and [`rulesets/`](rulesets) the rules that [lock the main branches](#lock-the-main-branch).
 
 ## Which repository to call
 
 - **A repository of this organization calls the workflows here**, never the common repository directly. So a tool is chosen, set up and raised in one place.
 - **Anything private goes through this organization's private repository**: a workflow, a setting, a name or a rule that the public may not see. Nothing here refers to what is in it.
 
-## Use one in a repository
+## Review and merge
+
+Every change merges once its checks and one review by Claude have passed on its last commit. A pull request from a fork waits for a person. Which of two ways reviews the others needs no setting:
+
+| | Where | Who pays |
+| --- | --- | --- |
+| 1. The workflow `review-and-merge.yml` | In public repositories, by itself, once a pull request is ready | The [API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) of the Claude plan. GitHub's runners are free there |
+| 2. The session of the agent that wrote the change | In private repositories, where GitHub bills each minute, and wherever the workflow ended without a review, for example because the credit is used up or the change needs more than 400,000 tokens | The Claude plan |
+
+In a session, these two commands do it. Run them in a clone of the repository, once the pull request is ready and its checks have passed. `NUMBER` is that of the pull request:
+
+```sh
+rm -rf ~/.cache/ops && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations ~/.cache/ops && python3 ~/.cache/ops/common/tools/land.py start NUMBER --settings ~/.cache/ops/land.toml
+python3 ~/.cache/ops/common/tools/land.py finish NUMBER ANSWER --settings ~/.cache/ops/land.toml
+```
+
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. `finish` then posts the review and merges.
+
+If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. Every change to a file in `.github/workflows/` needs that, because the token that GitHub gives a workflow may not change those. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
+
+After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that names the files twice, because each way has its own settings: under `by-hand` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
+
+```toml
+person = ["default", "pyproject.toml"] # `default`: what runs checks, pins packages or tells agents how to work
+```
+
+Each repository tells its agents in `AGENTS.md`, because an agent there does not read this page by itself:
+
+```markdown
+## Review and merge
+
+Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open after the approval, if no review came of it, or in a private repository, finish it with `land.py`, as in [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). Merge in no other way.
+```
+
+## Lock the main branch
+
+[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
+
+## Use a workflow in a repository
 
 Say when it runs and what it may do, and call it. Give it all the permissions shown, or GitHub refuses to start it.
 
@@ -51,9 +90,9 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named. That guide also lists what always waits for a person.
+It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named.
 
-The review starts once every check has passed, so a change that fails one costs no review. A review reads and writes 100,000 tokens at most. A change that needs more waits for a person, or for a larger `max-tokens` under `with:`. A move to a commit on `main` of the common repository or of this one counts as reviewed, and so does a call that follows `main` here.
+The review starts once every check has passed, so a change that fails one costs no review. A review reads and writes 400,000 tokens at most, unless you set another `max-tokens` under `with:`. In a private repository the jobs are skipped, which costs nothing, unless you set `private: true`. A move to a commit on `main` of the common repository or of this one counts as reviewed, and so does a call that follows `main` here.
 
 **Checks**, in a workflow of its own, because the one above does not count its own jobs. It runs what fits the files that it finds, and takes `skip`, `install` and `python-version` under `with:`. Call it only once in a workflow, because two calls with the same `python-version` stop each other.
 
@@ -102,6 +141,23 @@ jobs:
     uses: Level5Factory/agent-infrastructure-operations/.github/workflows/branch-cleanup.yml@main
 ```
 
+**Reading**, in `.github/workflows/reading.yml`:
+
+```yaml
+name: reading
+on: workflow_dispatch
+permissions:
+  contents: read
+  issues: write
+jobs:
+  read:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/reading.yml@main
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+It keeps what it finds in one issue for each question. Check a finding against the code before you mend it. If one is wrong, say why in a comment there, and the next reading leaves it out. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/reading.md) has the rest. A reading costs as much as several reviews, so nothing starts it by itself.
+
 **Main guard**, in `.github/workflows/main-guard.yml`:
 
 ```yaml
@@ -127,7 +183,7 @@ git submodule update --init
 python3 common/tools/pins.py set common main
 ```
 
-Read what changed there, then open a pull request. When it merges, every repository that calls a workflow here gets the change at once. So a pull request here that changes a workflow, an action or the submodule waits for a person, who merges it.
+Read what changed there, then open a pull request. When it merges, every repository that calls a workflow here gets the change at once. So read it with that in mind.
 
 ## What belongs here
 
