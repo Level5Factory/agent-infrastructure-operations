@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d83228dc9422f5e37b62103bd5f04bac7855490a67cb16c41b5333a881013d89",
+  "pageVersion": "sha256:826ac46961dccc8d110662378f8fd87a88260653dc7dba60249453a97aa1143a",
   "claims": [
     {
-      "id": "claim_640b4bfe9ce4466ab300cbb5dc7c80fb",
+      "id": "claim_257bcfd6d9614de6b3ffc65e9a4e2907",
       "statement": "The job pins checks that each commit of the common repository that a workflow names is the commit of the submodule.",
       "evidence": [
         {
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "id": "claim_8c5356916a8a42588552143c1c38bf9e",
+      "id": "claim_483763ebf7604fad9aadc344089c8d9d",
       "statement": "A pull request here calls the clean-up as a dry run, with the permissions that a caller has to give.",
       "evidence": [
         {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "claim_9285fc0bd42243baac367da732df93bd",
+      "id": "claim_2518908345734767add61e23da104d40",
       "statement": "The review takes its two secrets by name, and neither is required.",
       "evidence": [
         {
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "id": "claim_3142a58dd86f4bc385b7173225d1c37c",
+      "id": "claim_ca96054cae39414d94b0b8fba2683093",
       "statement": "A pull request from a fork is not reviewed.",
       "evidence": [
         {
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "claim_62eae60ee19b445981dc531cc51ccd77",
+      "id": "claim_b0bf08ff289740588131d8673c4693e2",
       "statement": "The group of the checks is made of the caller's workflow, the version of Python and the pull request or the commit.",
       "evidence": [
         {
@@ -55,6 +55,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T13:09:18.353Z"
+    "at": "2026-12-22T13:12:00.946Z"
   }
 }

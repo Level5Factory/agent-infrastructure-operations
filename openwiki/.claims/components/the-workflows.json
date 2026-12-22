@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2e6c324dbbcc0dfb3346373ec59724a1a4b4fb3bd7ca9cd3d3d473baba1ffd64",
+  "pageVersion": "sha256:ef25b4b721c4cb01613605ba83660f8808dfba47a27a16084b8e79e03d4278c5",
   "claims": [
     {
-      "id": "claim_999ab64f974a42bcace172154791f27b",
+      "id": "claim_c3ebf6df59ad4987a23890206375a86c",
       "statement": "Without one-job each kind of check has a job of its own.",
       "evidence": [
         {
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "id": "claim_ff2bd2eba0024d828ab610581828ce7f",
+      "id": "claim_3bf545b7578e41f5bc4c460ac9f7b97f",
       "statement": "In the single job the kinds that only read files run before those that can run code from the pull request, and each step runs even if one before it failed.",
       "evidence": [
         {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "claim_8906b41ea5c04be292a867a7be0a17b0",
+      "id": "claim_b228f729ed604dac8c06e18ca0a2899e",
       "statement": "The review waits for the named checks before it asks Claude.",
       "evidence": [
         {
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "id": "claim_d31865d85a444dbda25345487be6dbc1",
+      "id": "claim_ba165c2a0ba544a1abcecdd7617b7b4f",
       "statement": "The default branches of the common repository and of this one count as reviewed.",
       "evidence": [
         {
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "claim_6dab469cc21a479687913478d220d0cb",
+      "id": "claim_53c3fd0913f7488c999a1405063be108",
       "statement": "A draft has a concurrency group of its own.",
       "evidence": [
         {
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "claim_e796b6f26ca84da5bbc8f8f0e772074f",
+      "id": "claim_2241dd0d4e7d4ee4a390b3a47fa4659b",
       "statement": "The merge job waits at most 720 seconds, on a runner that is stopped after 15 minutes.",
       "evidence": [
         {
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "id": "claim_f9e7e303db154bc88746c011fed274fa",
+      "id": "claim_e9997fe27fad401ca43a9626b3f94fc8",
       "statement": "The clean-up reads its settings from the default branch, and does not run for a closed pull request from a fork.",
       "evidence": [
         {
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "id": "claim_06656d39e869487d8819386d06f3df28",
+      "id": "claim_fe80d2aecda04164b9df098be12308c1",
       "statement": "The main guard adds one sentence to the issue and has no other settings.",
       "evidence": [
         {
@@ -89,6 +89,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T13:09:18.353Z"
+    "at": "2026-12-22T13:12:00.946Z"
   }
 }

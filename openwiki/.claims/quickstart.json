@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7252265001cfcb26da523487c1e3b52d32f85b2bd2170f4fe6379ff15120a0fa",
+  "pageVersion": "sha256:c781b39186f4c14de8d776ac362d44c8586e8deb825b7c0d6aa5e45c4438a677",
   "claims": [
     {
-      "id": "claim_9234cbbb032747b9981fee4fe5d70064",
+      "id": "claim_d8efd2d5ae3545bb95ae3acdd23e9ab7",
       "statement": "Repositories of the organization call the workflows here and never the common repository directly.",
       "evidence": [
         {
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "id": "claim_68ee80e644904708853b7db0456479ed",
+      "id": "claim_0f674dd388fd4f2badea22627ea69b9e",
       "statement": "A change to a workflow or to the submodule reaches every caller when it merges, so a person merges it.",
       "evidence": [
         {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "claim_9b8af21615e24ff19e5f1385566ac49a",
+      "id": "claim_8fa333cbc9274a30af72352a10de1f6d",
       "statement": "The common repository is the submodule common.",
       "evidence": [
         {
@@ -35,6 +35,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T13:09:18.353Z"
+    "at": "2026-12-22T13:12:00.946Z"
   }
 }

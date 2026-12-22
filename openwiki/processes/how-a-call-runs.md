@@ -9,7 +9,7 @@ links:
     to: components-the-workflows
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T13:09:18.353Z
+    at: 2026-12-22T13:12:00.946Z
 sources:
   - id: openwiki-source-e05e3253cc972e8bd548b5cf
     resource: repo://.github/workflows/check.yml
@@ -17,7 +17,7 @@ sources:
     resource: repo://.github/workflows/checks.yml
   - id: openwiki-source-4da3293eda4b985c138127a5
     resource: repo://.github/workflows/review-and-merge.yml
-generated: { by: "coding-agent", at: "2026-12-22T13:09:18.353Z" }
+generated: { by: "coding-agent", at: "2026-12-22T13:12:00.946Z" }
 ---
 
 # How a call runs
@@ -54,4 +54,4 @@ Only the review needs any, and the caller hands over each by name. A repository 
 
 ## Concurrency
 
-A called workflow shares the names of its groups with the caller. If a caller uses the group of the workflow that it calls, the two cancel each other. The group of the checks is made of the caller's workflow, the version of Python and the pull request. So a workflow can call the checks twice only with different versions of Python.
+A called workflow shares the names of its groups with the caller. If a caller uses the group of the workflow that it calls, the two cancel each other. The group of the checks is made of the caller's workflow, the version of Python and the pull request, or the commit where there is none. So a workflow can call the checks twice only with different versions of Python.

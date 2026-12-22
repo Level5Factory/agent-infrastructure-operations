@@ -13,13 +13,13 @@ links:
     to: level5factory-common-agent-infrastructure-operations/quickstart
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T13:09:18.353Z
+    at: 2026-12-22T13:12:00.946Z
 sources:
   - id: openwiki-source-ed77bc20b48d193bace3dde6
     resource: repo://.gitmodules
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "coding-agent", at: "2026-12-22T13:09:18.353Z" }
+generated: { by: "coding-agent", at: "2026-12-22T13:12:00.946Z" }
 ---
 
 # Quickstart

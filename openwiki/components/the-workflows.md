@@ -13,7 +13,7 @@ links:
     to: level5factory-common-agent-infrastructure-operations/components-branches-and-releases
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T13:09:18.353Z
+    at: 2026-12-22T13:12:00.946Z
 sources:
   - id: openwiki-source-65dec6a1179b563fe4ec5c30
     resource: repo://.github/workflows/branch-cleanup.yml
@@ -23,7 +23,7 @@ sources:
     resource: repo://.github/workflows/main-guard.yml
   - id: openwiki-source-4da3293eda4b985c138127a5
     resource: repo://.github/workflows/review-and-merge.yml
-generated: { by: "coding-agent", at: "2026-12-22T13:09:18.353Z" }
+generated: { by: "coding-agent", at: "2026-12-22T13:12:00.946Z" }
 ---
 
 # The workflows
