@@ -5,6 +5,6 @@ max_lines = 0     # any size
 person = []       # no file waits for a person: green checks and a passing review are enough
 reverts = 2       # for the same issue; then a person decides
 revert_days = 90
-light = ["*.md", "*openwiki/*"]  # text only: a small model is enough
+light = ["*openwiki/quickstart.md", "*openwiki/index.md", "*openwiki/*/*.md", "*openwiki/manifest.ai-xf.yaml", "*openwiki/.*.json"]  # the pages of the wiki: a small model is enough
 generated = ["*openwiki/.claims/*"]  # the notes of the wiki tool, full of long hashes
 trusted = ["Level5Factory/common-agent-infrastructure-operations", "Level5Factory/agent-infrastructure-operations"]
