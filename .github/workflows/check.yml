@@ -1,0 +1,31 @@
+# This repository's own checks.  The clean-up runs here as a dry run, so that a pull request shows whether GitHub accepts
+# a call through this repository to the common one.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - run: python3 common/tools/pins.py check common
+
+  call:
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: read
+    uses: ./.github/workflows/branch-cleanup.yml
+    with:
+      dry-run: true

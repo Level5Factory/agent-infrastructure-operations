@@ -1,0 +1,33 @@
+# Deletes branches that are done with.  A repository calls it when a pull request closes and once a
+# day.  It may add .github/branch-cleanup.toml with settings of its own.
+name: branch clean-up
+
+on:
+  workflow_call:
+    inputs:
+      dry-run:
+        description: List what would be deleted, and delete nothing.
+        type: boolean
+        default: false
+
+jobs:
+  tidy:
+    # a pull request from a fork gets a token that may not delete; the daily run does its work
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: read
+    concurrency:
+      group: branch-cleanup
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@2de09c6a0359c300b1cc83eb8dbc7f3717e9d955
+        with:
+          dry-run: ${{ inputs.dry-run }}
