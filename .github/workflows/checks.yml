@@ -1,5 +1,5 @@
 # The six kinds of check that automatic merging needs: build, types, tests, lint, secrets and security.  And docs, for the
-# format of the wiki.  Each is a job of its own, or with one-job a step of a single one.  Each looks at what is in the
+# format of the wiki.  Each is a job of its own, or with one-job they share a single one.  Each looks at what is in the
 # repository and passes if it finds none of its files.  Other repositories call it, and it also looks after this one.
 name: checks
 
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ inputs.python-version || '3.13' }}
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@09bc22397dc12bf5891a4b2a1e646bec25b344fb
         with:
           kind: ${{ matrix.kind }}
           skip: ${{ inputs.skip }}
@@ -63,7 +63,7 @@ jobs:
   all:
     if: ${{ inputs.one-job }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -74,48 +74,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ inputs.python-version || '3.13' }}
-      # the four that only read the files come first: the others can run code from the pull request, which could change what
-      # a later step sees
-      - name: secrets
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
+      # the kinds that only read the files run first: the others can run code from the pull request.  One kind that fails
+      # doesn't stop the next
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@09bc22397dc12bf5891a4b2a1e646bec25b344fb
         with:
-          kind: secrets
-      - name: security
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: security
-          skip: ${{ inputs.skip }}
-      - name: lint
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: lint
-          skip: ${{ inputs.skip }}
-      - name: docs
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: docs
-          skip: ${{ inputs.skip }}
-      - name: build
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: build
-          skip: ${{ inputs.skip }}
-      - name: types
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: types
-          skip: ${{ inputs.skip }}
-          install: ${{ inputs.install }}
-      - name: tests
-        if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7ea566a4d4bd005e1fda604faece2d6b099018e6
-        with:
-          kind: tests
+          kind: all
           skip: ${{ inputs.skip }}
           install: ${{ inputs.install }}
