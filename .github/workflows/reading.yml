@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@fd2472e32d90ec17d6281a011dcfe26103bd5460
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@3153c04bdad9247f9594fadab6add749ba9cb932
         with:
           vendor: claude # whose key the next line gives
           api-key: ${{ secrets.ANTHROPIC_API_KEY }}

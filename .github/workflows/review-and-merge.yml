@@ -15,6 +15,10 @@ on:
         description: Files that only a person may merge a change to, one pattern on each line. `default` stands for what runs checks, pins packages or tells agents how to work.
         type: string
         default: none
+      max-lines:
+        description: How many lines may change, added and deleted ones together, before a person has to merge it. Empty or `0` for any number.
+        type: string
+        default: ""
       spec:
         description: Files that say what the software must do, for the reviewer, one pattern on each line.
         type: string
@@ -81,7 +85,7 @@ jobs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
       # no review where a check has failed
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@fd2472e32d90ec17d6281a011dcfe26103bd5460
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@3153c04bdad9247f9594fadab6add749ba9cb932
         with:
           only-wait: true
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
@@ -91,7 +95,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@fd2472e32d90ec17d6281a011dcfe26103bd5460
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@3153c04bdad9247f9594fadab6add749ba9cb932
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           vendor: claude # whose key the next line gives
@@ -132,9 +136,10 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@fd2472e32d90ec17d6281a011dcfe26103bd5460
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@3153c04bdad9247f9594fadab6add749ba9cb932
         with:
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
           by-hand: ${{ inputs.by-hand || 'none' }}
+          max-lines: ${{ inputs.max-lines || '0' }}
           method: squash
           patience: "720"

@@ -40,11 +40,14 @@ Each run leaves its clone in the temporary folder, and you can delete it afterwa
 
 If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. That can be needed for a change to a file in `.github/workflows/`, because GitHub can refuse those to the token that it gives a workflow. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
-After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that names the files twice, because each way has its own settings: under `by-hand` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
+After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that says so twice, because each way has its own settings: under `by-hand` and `max-lines` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
 
 ```toml
 person = ["default", "pyproject.toml"] # `default`: what runs checks, pins packages or tells agents how to work
+max_lines = 300                        # added and deleted ones together
 ```
+
+What you name takes the place of the usual files. So without `default`, only your own files wait.
 
 Each repository tells its agents in `AGENTS.md`, because an agent there does not read this page by itself:
 
@@ -163,7 +166,7 @@ jobs:
       PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
 ```
 
-It keeps what it finds in one issue for each question. Of a fault that an attacker could use, it names only the place, because everybody can read the issue. Check a finding against the code before you mend it. If one is wrong, say why in a comment there, and the next reading leaves it out. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/reading.md) has the rest. A reading costs as much as several reviews, so nothing starts it by itself.
+It keeps what it finds in one issue for each question. In a public repository, `PRIVATE_TERMS` does the same here as for the reviews: if one of those words is in an issue, the issue only says how many things were found. Of a fault that an attacker could use, it names only the place, because everybody can read the issue. Check a finding against the code before you mend it. If one is wrong, say why in a comment there, and the next reading leaves it out. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/reading.md) has the rest. A reading costs as much as several reviews, so nothing starts it by itself.
 
 **Main guard**, in `.github/workflows/main-guard.yml`:
 
