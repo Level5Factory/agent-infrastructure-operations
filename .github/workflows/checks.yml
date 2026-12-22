@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ inputs.python-version || '3.13' }}
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: ${{ matrix.kind }}
           skip: ${{ inputs.skip }}
@@ -78,37 +78,37 @@ jobs:
       # a later step sees
       - name: secrets
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: secrets
       - name: security
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: security
           skip: ${{ inputs.skip }}
       - name: lint
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: lint
           skip: ${{ inputs.skip }}
       - name: build
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: build
           skip: ${{ inputs.skip }}
       - name: types
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: types
           skip: ${{ inputs.skip }}
           install: ${{ inputs.install }}
       - name: tests
         if: ${{ !cancelled() }}
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@43d04ddb23c13304098850e065a846da8d37a0a3
         with:
           kind: tests
           skip: ${{ inputs.skip }}
