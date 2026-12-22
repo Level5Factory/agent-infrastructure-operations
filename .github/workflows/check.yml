@@ -30,3 +30,10 @@ jobs:
     uses: ./.github/workflows/branch-cleanup.yml
     with:
       dry-run: true
+
+  one:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml
+    with:
+      one-job: true

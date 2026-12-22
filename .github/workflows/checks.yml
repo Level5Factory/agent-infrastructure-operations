@@ -18,6 +18,10 @@ on:
         description: What types and tests need besides their own tool, as pip takes it, one on each line.
         type: string
         default: ""
+      one-job:
+        description: Run all kinds one after the other in a single job called `all`. A private repository then pays for one job, not six.
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
@@ -32,8 +36,8 @@ concurrency:
 jobs:
   check:
     name: ${{ matrix.kind }}
-    # the small runner costs a third; the other kinds need more tools or more memory
-    runs-on: ${{ contains(fromJSON('["build", "lint", "security"]'), matrix.kind) && 'ubuntu-slim' || 'ubuntu-latest' }}
+    if: ${{ !inputs.one-job }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
@@ -54,3 +58,55 @@ jobs:
           kind: ${{ matrix.kind }}
           skip: ${{ inputs.skip }}
           install: ${{ inputs.install }}
+
+  all:
+    if: ${{ inputs.one-job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version || '3.13' }}
+      - name: build
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: build
+          skip: ${{ inputs.skip }}
+      - name: types
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: types
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}
+      - name: tests
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: tests
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}
+      - name: lint
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: lint
+          skip: ${{ inputs.skip }}
+      - name: secrets
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: secrets
+      - name: security
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@347d0dada027b297128b9c7aec135c0e8cb2c488
+        with:
+          kind: security
+          skip: ${{ inputs.skip }}
