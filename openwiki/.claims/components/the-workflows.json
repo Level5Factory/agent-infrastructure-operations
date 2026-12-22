@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ef25b4b721c4cb01613605ba83660f8808dfba47a27a16084b8e79e03d4278c5",
+  "claims": [
+    {
+      "id": "claim_c3ebf6df59ad4987a23890206375a86c",
+      "statement": "Without one-job each kind of check has a job of its own.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/checks.yml#L37-L48",
+          "version": "repo-lines-v1:sha256:5d3aaeecfa8587860e31c9c0dd01225bd0b750cae8fdbff36e58561a23a647ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYmY1MGUyMDhkZDExM2IxNDFiZDQ5M2JhMjg2MzQ1OWQ1NmIzMzc2MjA3YzM5YjFiM2ZhOGFiN2E4ZTdjZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4OThkZTZlNjc3MjRiNzYxNTE1YTI2Zjg3YWVhYjg1MDQ5NmM5ZjhlZTUyYzI3MjhjYzgwMzU0MmQ0NjFmNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YTA2NzNjOGIwNWMzNDA4NzVhZmVmNmRhOGZjNjVjNDA3YzQxODgzOTU2NjNiZTg0YjhhYjNjODkwZjljZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bf545b7578e41f5bc4c460ac9f7b97f",
+      "statement": "In the single job the kinds that only read files run before those that can run code from the pull request, and each step runs even if one before it failed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/checks.yml#L77-L121",
+          "version": "repo-lines-v1:sha256:718fc84dbba1a179387226f617d71b058af65a5718a3d09e8d54e90569aab413:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNzE0ODA3MDljZDU5OGZmOGJhODYwMGEyYmU4YjA3YTZjMmYyMWQ4ZTYxMTEzYzk1MjcxM2ZkNmMyMzY2MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYTViNTY5YmZlNDFiZGEyZDIyOGI0ZWNmMWQwMDdmZGU0NGFiZWJkMDdjMmJlNzc0NTJmMTY2NGQzMzY2M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NmRiZjlkNzI2MDZjYzRkNDVlODZhZDc5ZDdkYTc0MjVhNjk4ZTc0NmI3ZDQ5MWFhZGYxMDVhYmJhMzU2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b228f729ed604dac8c06e18ca0a2899e",
+      "statement": "The review waits for the named checks before it asks Claude.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L54-L59",
+          "version": "repo-lines-v1:sha256:6f33c291d650a69a68e27786c8f1ac2f0612cab46ed8e5a5ed45759e82301ed7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM2Njc4MTM5MWUxODc0NzgxZTdmYWI4MGYxOGI1MjNkNDhmNjE4YzNlZTAwZjBiMjVjMmFlZmQ0YTFkNDcyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM2YmJhZWI4MGZhY2QxZjBiMWRiMGRhMDgxNGM3NzU4NmQwMDk5Yzc2YzdmNDdiZWQ3Y2Y4ZjM3NDAwOTEwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdmNTYwNDE4OThhOGEwMjZhMjYyZDViMzZhZDY0ZmRlMGI2NTc0ZjE2NzMzZjkyZjYyYzI4MzVhNzg5ZmM5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba165c2a0ba544a1abcecdd7617b7b4f",
+      "statement": "The default branches of the common repository and of this one count as reviewed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L70-L73",
+          "version": "repo-lines-v1:sha256:55eec9e9dde4f4e947e96a570ad20fe9ca783e58a0ab7fc6082713daf8273ec1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEwYjFlMTQzNTI3MzVmZTJjYzY1NmM0ODc4OGJlZmNjNDBmODRiZmIwNTI0YTNhZGNmYmQ0NjFkYTkzYTQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc2ODNjNmU4NjgxNjQwOWY1MGQyNzFmZmJlYjFjYmU5YjkyNDFiNzUwNThhNWJjM2NlYjUwMDlhNDM3NWNhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxN2U1ZmQ0NWFlOWQwNTBmNDZmNjgwOWYyZTA3YjBlNmYxMjA0MDAxOTY1YThmOTg1YTJjN2MwMGUwNzY5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVkYzQ1N2M3ZTE4NTIyMGQzOGEyYWNlMDJkYTVmZDhlMGIxYTdkMzBhMGRlOGQ4ZGE1NDcyODJlNDFkMzdiYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_53c3fd0913f7488c999a1405063be108",
+      "statement": "A draft has a concurrency group of its own.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L33-L37",
+          "version": "repo-lines-v1:sha256:ac9c29fd9fc41bcb5b14040144e5d0e6c4e62e0c7d6b2d2de2cfcbbf6ea50832:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI2MmU0YmEzYjllOWFlYmE4ZDBjYTk5NGU3ZjljYTY2YzAwZjNjMDg3MWIwZGYzZDc3MjUxN2QzMDBkODljYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU2NTRjYTM4MWYwNmRlZTkwMmMwY2I2ZjUzM2ZlYWQ4OTlhNGEzYTQyOWY2YmZhMzRmY2U3MGEzOTlkMzYwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2241dd0d4e7d4ee4a390b3a47fa4659b",
+      "statement": "The merge job waits at most 720 seconds, on a runner that is stopped after 15 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L78-L93",
+          "version": "repo-lines-v1:sha256:64230109d513f6cba7c13cafd120ead67f4f13ce1201784ff6fc3ad603d0b4a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMTI2NWJhYTVhYTJmYWFlYmEwZjdhOWQ3NDQzNTM1MGU1ZWU4YjlhNDMyZTBmMjQzYzM2YmQ3ZjNjZjIzY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MDJlN2QwOTRlMzg2NTI3ZDgzMjYxNThhNjA2YzNjYzBhZGMzOGIxOWQ0NjgwNzUxMTkzOTdiZWRmOTkxZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MzI4ZTdmMDkwMmQ1ZjgwMjc5NTIwYTE1ZmYzN2FiNzY4YWMyZTc0OTNhNTg3OGUzNWNiZTM3ZWQ4ODJiZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9997fe27fad401ca43a9626b3f94fc8",
+      "statement": "The clean-up reads its settings from the default branch, and does not run for a closed pull request from a fork.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/branch-cleanup.yml#L1-L2",
+          "version": "repo-lines-v1:sha256:cb18147d39aecdaa15aa40b58553d5e2d595923e3b09e3a0b2fc976048c28d74:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwMjcxNTNjOTg4Nzk3MmY4ZjkzMjMzMWNiYzg5YzBjZjkxOTFiODFmNjFiMWNiNDE3YjA4ZDg2YmEwMmIzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg1YzVmZTFiMjk5YmFmYzE5ZWQ0YWI2NDJiZjY4NWUxOGFlOWVmNmEwYTNlYWE3OTBjNmI1MmUxNjE2ODAxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA2ZTJhYTQ4M2FkMzIyNWZmZGFjOWE2Zjg1ZDZmZDc0MWM0YjkzY2ZmOThjODA4MWI2OWM1ZTAwZGIzMjRiZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/branch-cleanup.yml#L20-L40",
+          "version": "repo-lines-v1:sha256:320d9371d22e0bbb40451356d3d9e9c57a57eb8752bd97a211574cbebfc713c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkN2ZlODQ2MTNkOGZjNjRiMTMzOTgzNGRiMGVjZmQwMmRiZWJlNTMyNmUzYTQ4NWZlYmQ5ODAyNzI5NjFjMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MjdmNTI0MWI1ZGJmM2RjOGNlZjZkOTMwMDU1NTUyN2Q0OWIyMjRhNmY0ZjdkN2UzMzUxNjZlNDBlOGFkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe80d2aecda04164b9df098be12308c1",
+      "statement": "The main guard adds one sentence to the issue and has no other settings.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/main-guard.yml#L20-L23",
+          "version": "repo-lines-v1:sha256:17a1353e788429b8739846c200a92d85979493bc2ee2863f3981c0e43af974b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJhMTQxOWY2ZmFkNmQ0ZWIzZDEwMGY3ZjhjMTRmMTUzYzgzMDMyNGJmYzliMzQ1OWIwYmY1ODQyMmI4MjI2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRkNTMxOWM3ZGEyN2M3NjI1NWNlYzQzOGNhYjI2MTI5ZjFjYjBkNjdlMWE1ZjJhNTdkYWY1N2YxNGMwZTAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T13:12:00.946Z"
+  }
+}

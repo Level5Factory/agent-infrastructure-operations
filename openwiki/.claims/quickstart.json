@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c781b39186f4c14de8d776ac362d44c8586e8deb825b7c0d6aa5e45c4438a677",
+  "claims": [
+    {
+      "id": "claim_d8efd2d5ae3545bb95ae3acdd23e9ab7",
+      "statement": "Repositories of the organization call the workflows here and never the common repository directly.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L14-L17",
+          "version": "repo-lines-v1:sha256:b36e0d63c4734be26e20d927585027b0e01ec8bb9d734e671677b578ceb18308:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI3NGEwOTdkNDg0NmY4MzdhZTRjZGFhM2FiZTFmMmU5NDhlN2UwZGM0MTkzYjVlYmIzZTQ3OGFhNWEyYTljZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI5MjJjNDIwYmRhMTU0NTMzOGJhZmE5OGQzZTA0MmUyMzNmMzJjNDJjYTA0MjJjZDY1ZTU5MjgwMDFhMGUwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFjZTViMTJiZGVhMGU1ZjNjMmZlNWQ0YTcxMjg5NDk4ZGUxZGIxMzM3MzJmODkxZmJhMjBkZjIyZWJmN2RjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRjMDQxYmZkMTRiZTllYTczZTdjNDZmNDlmMzQ1NTM4YWRmYmM2MDE0NGFmZmU5MTBlNmQ5NjJkNjM2MTY3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f674dd388fd4f2badea22627ea69b9e",
+      "statement": "A change to a workflow or to the submodule reaches every caller when it merges, so a person merges it.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L130-L130",
+          "version": "repo-lines-v1:sha256:f3e6105fdd406b66d3f1711b120c3fad23f59fafef8af73475c33f149c01fe00:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlNjEwNWZkZDQwNmI2NmQzZjE3MTFiMTIwYzNmYWQyM2Y1OWZhZmVmOGFmNzM0NzVjMzNmMTQ5YzAxZmUwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlNjEwNWZkZDQwNmI2NmQzZjE3MTFiMTIwYzNmYWQyM2Y1OWZhZmVmOGFmNzM0NzVjMzNmMTQ5YzAxZmUwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU3ODYxY2JiNmEzYjZkOTMxN2VlYmRmYmFiNzM4YWRjNzZlZDYxOGE0MzM0MTE0MGYyZWFhNWFjMDAzZGM0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNkNmRjNzg4YWUyMWQ2Y2RjZDBjNzZiOTY4N2Y4ODI2NDczYjI5OTM5NTEzYzYzYTc5ODFjYjI5NWU4YWFiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fa333cbc9274a30af72352a10de1f6d",
+      "statement": "The common repository is the submodule common.",
+      "evidence": [
+        {
+          "resource": "repo://.gitmodules#L1-L3",
+          "version": "repo-lines-v1:sha256:7ef235c80fb7e49ca6e57bb4b06db6c82f4a3fe70a6df52c2a374bc76136d9c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM1MmM1ZmQ2MTk2ZjhmOWZmYmQ0ZGNhZjVjNjcwMDgzY2M4Yjc5ZDE2OThmNzM1ZWUyNTMwYWM3ZTViYjliYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhkYmMxMGY1YjAyZGQ0MTI3ODhlMjljMjk5ZmI5Y2IyOTA5ODQwNzYzZTA5MWMyOGZiYzY2NGE3Zjc2ZWE0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T13:12:00.946Z"
+  }
+}
