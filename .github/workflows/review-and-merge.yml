@@ -32,7 +32,8 @@ permissions: {}
 
 # a workflow that calls this one must not use the same group, or the two cancel each other
 concurrency:
-  group: review-and-merge-${{ github.event.pull_request.number }}
+  # a draft has a group of its own: its run does nothing, and must not cancel the one that starts when it is marked ready
+  group: review-and-merge-${{ github.event.pull_request.number }}${{ github.event.pull_request.draft && '-draft' || '' }}
   cancel-in-progress: true
 
 jobs:
