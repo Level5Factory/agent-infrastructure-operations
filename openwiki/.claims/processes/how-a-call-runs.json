@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d83228dc9422f5e37b62103bd5f04bac7855490a67cb16c41b5333a881013d89",
+  "claims": [
+    {
+      "id": "claim_640b4bfe9ce4466ab300cbb5dc7c80fb",
+      "statement": "The job pins checks that each commit of the common repository that a workflow names is the commit of the submodule.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L14-L22",
+          "version": "repo-lines-v1:sha256:9b4cd4e7877234d52ec2b654e2e0c2238477f352fb0bc08927e0c428fbd8d28f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzOGY1YWM5ODU1ZjQ2MTMzOTQ0MDhlYWQ1ZmJkNWM2MmE3OGQxZjRkODkyMGFmOTM2YWJjNjE0YmJkN2JiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBjZTk3MjAxZjUyYjA4MmZjNmViZGU3ZmQyN2VhMDg1ZGMwNGU3YjE1Mzk4MDQxZDFkOTIzZTI3MTE4YzIwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNkZGFlNGU3YTYzNmMyMGY1NTBhY2I2YTU0ZjI3MDlhZTJjYjRjZGE0MTVkM2E3ZTUyNDFlMzcxODU2ODkyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTlhYWJkZTFjZGEzYTIyODAxZjY5NzU3ZjIzOGM5NGZkZDBmMGNjYjgxMzM0MjE5NjZhNzFhOWU3YWFkY2FkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c5356916a8a42588552143c1c38bf9e",
+      "statement": "A pull request here calls the clean-up as a dry run, with the permissions that a caller has to give.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L24-L32",
+          "version": "repo-lines-v1:sha256:8638932b996523c24d38756616eb2b15e1161dbdb396c99fdd4bd974e23b388f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRiM2Y3MjVkNGQzODk4OTRjOGFjYTgzMDNjZDVhOWFlODdmMDdiZTMwODQwODQ0YjU1NGI2NmQwZThmYmRhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE0NTg5YzJmZWY2MTZhZDMzMGFhNTYzMDU3ODI1OTRiMzNmMmUzNDIzYzViMmMwMjcxYWNiZjQwNjk4MzlhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNmOTk5ODFiN2Q4MTc5ODExNDAyMGE2M2M3MzhhZjYyNDZhMWEwNGZlMGU5MjRhZDc1N2ExZGMzN2Y5NjA1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9285fc0bd42243baac367da732df93bd",
+      "statement": "The review takes its two secrets by name, and neither is required.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L21-L27",
+          "version": "repo-lines-v1:sha256:bac3686df9e0d8c4333512d0043d3ba3e1b295a7555b59fc3b62d86b6c027c65:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzZDRiNjU3NWUwMTgwMGY4MDJhZmJmMDA1YTRkNDE1N2Q0OTU0NTZiNWI1ZmFkNTAzM2JiODBiZDFkOGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQxNmFjNjUyZmUwNmY1NzM0YjQ5YjkxMTY5NjM2MWJiNjFmMGM4Mjc3ODlhNDc2YWE3MDUyYzRiM2UzYWYwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNkNWM2YzEwZDgyYTMwNjc3Y2Y0NjIyNzA4MWVhMzkyYTRkZjY1MjA5MGU5ZTBlNDFkNDc1MTczODRmZTZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JhNmI3ZGUxYWM5YmY2ZDQzM2YyMTViZmQyNmU2ZDBiYzk4YzYwM2E2YTNkZGZjOTZjY2RhNWU0ZWY0MWQ0OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3142a58dd86f4bc385b7173225d1c37c",
+      "statement": "A pull request from a fork is not reviewed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/review-and-merge.yml#L40-L42",
+          "version": "repo-lines-v1:sha256:a305cd63b24b774009b4354f9de2cead96a23bbed0891aa2eacf191270ac40a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzZjFkYzQ2NDM0ZGE4ZGY5NTNkYTRlMmEyOTI3MjlmMjEzY2YwNjI5ZjhjNTJmZjMzM2JjODY3ZjVkOWMzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEwMjgwMmU4ODRmMjhhOWQ0ZmI3MGZjY2VjOTQyYzY2ZjMzY2E3NGE0OTE4NzIwNDY4N2MzMmExNjQ0YWJmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljMWI0N2U1NzQyYThjYzA2MTBmZWVjYmVmOTBjMWY2MGI3ZjNiYzg3NDhhZmIzM2Q2MjQ4OWQ0MTNjMjhlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM1ZDk5ODg1YzNmYmViY2Y5MDIxNmM3MzJkZGNjOGQ5Yjg4N2RjOTAzOTI5NmE3MjdhOTkyMGYwMmQzYWQ3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62eae60ee19b445981dc531cc51ccd77",
+      "statement": "The group of the checks is made of the caller's workflow, the version of Python and the pull request or the commit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/checks.yml#L31-L35",
+          "version": "repo-lines-v1:sha256:0392b04cbc2f6aac18c9ef270ef1d941ce7a9800264e0921df4a3defc98caf0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcwMDhkM2NkNzBjMDZlZjgwOWU1NGEwODFiMjAyNGJmNWRmZjAwMjliNDYxMjE4YWVkMWM2ZjFjNTRjNTFmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5M2ZjYzJmMTg3YTkzMDk3YTk1MTlkNGI5MjEwM2NkYzU0MDBiZWVmNjMyYzc5NTY4OTRhYmEzZTgxMDc3ZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T13:09:18.353Z"
+  }
+}
