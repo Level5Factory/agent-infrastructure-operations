@@ -13,6 +13,9 @@ on:
       ANTHROPIC_API_KEY:
         description: A key for the Claude API.
         required: false
+      PRIVATE_TERMS:
+        description: Words that must not become public, one on each line, for the leak guard on each issue. Without it, the guard only looks for keys and tokens.
+        required: false
   workflow_dispatch:
 
 permissions: {}
@@ -30,10 +33,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@15754b5431ef27fe8df2582a0f606585067e079a
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/read@fd2472e32d90ec17d6281a011dcfe26103bd5460
         with:
           vendor: claude # whose key the next line gives
           api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          private-terms: ${{ secrets.PRIVATE_TERMS }}
           task: | # in one step, so that the second question finds the files in the cache
             bugs
             docs

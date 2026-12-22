@@ -34,7 +34,9 @@ T="$(mktemp -d)" && git clone -q --depth 1 --recurse-submodules --shallow-submod
 
 `start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For a change to the pages of a wiki, a small and cheap one is enough. `start` says which of these it is.
 
-Then run the command again with `finish NUMBER ANSWER` in place of `start NUMBER`. It posts the review and merges.
+Then run the command again with `finish NUMBER ANSWER` in place of `start NUMBER`. It posts the review and merges. In a public repository it first searches the review with the lists of private terms that your session has [set up](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/leaks.md#set-it-up).
+
+Each run leaves its clone in the temporary folder, and you can delete it afterwards.
 
 If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. That can be needed for a change to a file in `.github/workflows/`, because GitHub can refuse those to the token that it gives a workflow. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
@@ -89,9 +91,12 @@ jobs:
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
 ```
 
 It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named.
+
+`PRIVATE_TERMS` is a secret of the organization with the words that must not become public. In a public repository, each review is searched for them before it is posted, and also for keys and tokens. If one is found, [only the verdict is posted](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#what-a-review-may-say-in-public), and a session can review the commit again to learn the reasons. Without that line in the workflow, only keys and tokens are looked for, and the run says so.
 
 The review starts once every check has passed, so a change that fails one costs no review. A review reads and writes 400,000 tokens at most, unless you set another `max-tokens` under `with:`. In a private repository the jobs are skipped, which costs nothing, unless you set `private: true`. A move to a commit on `main` of the common repository or of this one counts as reviewed, and so does a call that follows `main` here.
 
@@ -155,6 +160,7 @@ jobs:
     uses: Level5Factory/agent-infrastructure-operations/.github/workflows/reading.yml@main
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
 ```
 
 It keeps what it finds in one issue for each question. Of a fault that an attacker could use, it names only the place, because everybody can read the issue. Check a finding against the code before you mend it. If one is wrong, say why in a comment there, and the next reading leaves it out. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/reading.md) has the rest. A reading costs as much as several reviews, so nothing starts it by itself.
