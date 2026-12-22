@@ -53,7 +53,7 @@ jobs:
 
 It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named. That guide also lists what always waits for a person.
 
-The review starts once every check has passed, so a change that fails one costs no review. A move to a commit on `main` of the common repository or of this one counts as reviewed, and so does a call that follows `main` here.
+The review starts once every check has passed, so a change that fails one costs no review. A review reads and writes 100,000 tokens at most. A change that needs more waits for a person, or for a larger `max-tokens` under `with:`. A move to a commit on `main` of the common repository or of this one counts as reviewed, and so does a call that follows `main` here.
 
 **Checks**, in a workflow of its own, because the one above does not count its own jobs. It runs what fits the files that it finds, and takes `skip`, `install` and `python-version` under `with:`. Call it only once in a workflow, because two calls with the same `python-version` stop each other.
 
