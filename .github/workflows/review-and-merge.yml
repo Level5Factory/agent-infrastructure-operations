@@ -77,7 +77,7 @@ jobs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
       # no review where a check has failed
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@87354c33107bc93b8fd01d922c456bbf750c273c
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@0d871853e90161ef50e1a834ea5f317d723fc188
         with:
           only-wait: true
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
@@ -87,14 +87,17 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@87354c33107bc93b8fd01d922c456bbf750c273c
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@0d871853e90161ef50e1a834ea5f317d723fc188
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           spec: ${{ inputs.spec }}
           rules: ${{ inputs.rules }}
           generated: "*openwiki/.claims/*" # the notes of the wiki tool, full of long hashes
-          careful-model: claude-fable-5-2 # the strongest one, for changes that no person looks at any more
+          model: claude-sonnet-5-6
+          effort: medium
+          careful-model: claude-opus-5-6 # a stronger one, for changes that no person looks at any more
+          careful-effort: high
           max-tokens: ${{ inputs.max-tokens || '400000' }} # nothing gives it when this repository looks after itself
           # what is on the main branch there was reviewed there
           trusted: |
@@ -115,7 +118,7 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@87354c33107bc93b8fd01d922c456bbf750c273c
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@0d871853e90161ef50e1a834ea5f317d723fc188
         with:
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
           by-hand: ${{ inputs.by-hand || 'none' }}

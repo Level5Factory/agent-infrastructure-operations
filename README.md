@@ -6,6 +6,7 @@ The public workflows that Level5Factory's repositories call, how its agents revi
 | --- | --- | --- |
 | [review-and-merge.yml](.github/workflows/review-and-merge.yml) | In a public repository, has Claude review a pull request, and merges it when every check passes | On a pull request |
 | [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security and documentation | On a pull request, and on a push to `main` |
+| [reading.yml](.github/workflows/reading.yml) | In a public repository, has Claude read all of it for faults, and for documentation that does not fit the code | When you press its button |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
 
@@ -18,7 +19,7 @@ They look after this repository too. [`land.toml`](land.toml) holds the settings
 
 ## Review and merge
 
-Every change merges once its checks and one review by Claude have passed on its last commit. Which of two ways reviews it needs no setting:
+Every change merges once its checks and one review by Claude have passed on its last commit. A pull request from a fork waits for a person. Which of two ways reviews the others needs no setting:
 
 | | Where | Who pays |
 | --- | --- | --- |
@@ -32,7 +33,7 @@ rm -rf ~/.cache/ops && git clone -q --depth 1 --recurse-submodules --shallow-sub
 python3 ~/.cache/ops/common/tools/land.py finish NUMBER ANSWER --settings ~/.cache/ops/land.toml
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. `finish` then posts the review and merges.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. `finish` then posts the review and merges.
 
 If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. Every change to a file in `.github/workflows/` needs that, because the token that GitHub gives a workflow may not change those. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
@@ -52,7 +53,7 @@ Mark a pull request ready when it is finished. In a public repository, Claude th
 
 ## Lock the main branch
 
-[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request whose checks have passed. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
+[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
 
 ## Use a workflow in a repository
 
@@ -139,6 +140,23 @@ jobs:
   tidy:
     uses: Level5Factory/agent-infrastructure-operations/.github/workflows/branch-cleanup.yml@main
 ```
+
+**Reading**, in `.github/workflows/reading.yml`:
+
+```yaml
+name: reading
+on: workflow_dispatch
+permissions:
+  contents: read
+  issues: write
+jobs:
+  read:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/reading.yml@main
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+It keeps what it finds in one issue for each question. Check a finding against the code before you mend it. If one is wrong, say why in a comment there, and the next reading leaves it out. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/reading.md) has the rest. A reading costs as much as several reviews, so nothing starts it by itself.
 
 **Main guard**, in `.github/workflows/main-guard.yml`:
 
