@@ -26,14 +26,15 @@ Every change merges once its checks and one review by Claude have passed on its 
 | 1. The workflow `review-and-merge.yml` | In public repositories, by itself, once a pull request is ready | The [API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) of the Claude plan. GitHub's runners are free there |
 | 2. The session of the agent that wrote the change | In private repositories, where GitHub bills each minute, and wherever the workflow ended without a review, for example because the credit is used up or the change needs more than 400,000 tokens | The Claude plan |
 
-In a session, these two commands do it. Run them in a clone of the repository, once the pull request is ready and its checks have passed. `NUMBER` is that of the pull request:
+In a session, this command does it, first with `start` and then with `finish`. Run it in a clone of the repository, once the pull request is ready and its checks have passed. `NUMBER` is that of the pull request:
 
 ```sh
-T="$(git rev-parse --git-path ops)" && rm -rf "$T" && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations "$T" && python3 "$T/common/tools/land.py" start NUMBER --settings "$T/land.toml"
-T="$(git rev-parse --git-path ops)" && python3 "$T/common/tools/land.py" finish NUMBER ANSWER --settings "$T/land.toml"
+T="$(mktemp -d)" && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations "$T" && CODE_HOST=github python3 "$T/common/tools/land.py" start NUMBER --settings "$T/land.toml"
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For a change to the pages of a wiki, a small and cheap one is enough. `start` says which of these it is. `finish` then posts the review and merges.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For a change to the pages of a wiki, a small and cheap one is enough. `start` says which of these it is.
+
+Then run the command again with `finish NUMBER ANSWER` in place of `start NUMBER`. It posts the review and merges.
 
 If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. That can be needed for a change to a file in `.github/workflows/`, because GitHub can refuse those to the token that it gives a workflow. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
@@ -48,7 +49,7 @@ Each repository tells its agents in `AGENTS.md`, because an agent there does not
 ```markdown
 ## Review and merge
 
-Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open after that, if the workflow could give no review, or in a private repository, use [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). They merge only what a fresh reviewer has approved and what has passed every check. Merge in no other way.
+Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open although it was approved, if the workflow could give no review, or in a private repository, use [this command](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). It merges only what a fresh reviewer has approved and what has passed every check. Merge in no other way.
 ```
 
 ## Lock the main branch
