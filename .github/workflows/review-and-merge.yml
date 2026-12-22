@@ -41,24 +41,36 @@ jobs:
     # a pull request from a fork gets no secrets, so a person reviews it
     if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45 # 20 of them may go by before all checks have finished
     permissions:
       contents: read
       issues: read
       pull-requests: write
+      actions: read
+      checks: read
+      statuses: read
     outputs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
+      # no review where a check has failed
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
+        with:
+          only-wait: true
+          checks: ${{ inputs.checks }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@297eea0a495e6a7f35215f725df4a8fbf2593020
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           spec: ${{ inputs.spec }}
+          # what is on the main branch there was reviewed there
+          trusted: |
+            Level5Factory/common-agent-infrastructure-operations
+            Level5Factory/agent-infrastructure-operations
 
   merge:
     needs: review
@@ -74,7 +86,7 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@297eea0a495e6a7f35215f725df4a8fbf2593020
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@2758d57b410fcfff1c09a3b9bda960de81f4b4f4
         with:
           checks: ${{ inputs.checks }}
           by-hand: ${{ inputs.by-hand }}
