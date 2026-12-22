@@ -44,4 +44,4 @@ The [README](../README.md) says how to call one. This wiki says how a call works
 
 ## Before you change something
 
-A change here reaches every repository that calls the workflow, as soon as it is on `main`. There is no step in between.
+A change here reaches every repository that calls the workflow, as soon as it is on `main`. There is no step in between. So a person merges each change to a workflow or to the submodule.

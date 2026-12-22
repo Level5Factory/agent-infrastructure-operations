@@ -25,17 +25,16 @@ Every change merges once its checks and one review by Claude have passed on its 
 | 1. The workflow `review-and-merge.yml` | In public repositories, by itself, once a pull request is ready | The [API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) of the Claude plan. GitHub's runners are free there |
 | 2. The session of the agent that wrote the change | In private repositories, where GitHub bills each minute, and wherever the workflow ended without a review, for example because the credit is used up or the change needs more than 400,000 tokens | The Claude plan |
 
-In a session, these commands do it. Run them in a clone of the repository, once the pull request is ready and its checks have passed:
+In a session, these two commands do it. Run them in a clone of the repository, once the pull request is ready and its checks have passed. `NUMBER` is that of the pull request:
 
 ```sh
-rm -rf /tmp/ops && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations /tmp/ops
-python3 /tmp/ops/common/tools/land.py start 12 --settings /tmp/ops/land.toml
-python3 /tmp/ops/common/tools/land.py finish 12 ANSWER --settings /tmp/ops/land.toml
+rm -rf ~/.cache/ops && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations ~/.cache/ops && python3 ~/.cache/ops/common/tools/land.py start NUMBER --settings ~/.cache/ops/land.toml
+python3 ~/.cache/ops/common/tools/land.py finish NUMBER ANSWER --settings ~/.cache/ops/land.toml
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task. Give that to a subagent or a new session, word for word and with nothing added. `finish` then posts the review and merges. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. `finish` then posts the review and merges. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
-After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that names the files under `by-hand` in its workflow, and in a `.github/land.toml`:
+After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that names the files twice, because each way has its own settings: under `by-hand` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
 
 ```toml
 person = ["default", "pyproject.toml"] # `default`: what runs checks, pins packages or tells agents how to work
@@ -51,7 +50,7 @@ Mark a pull request ready when it is finished. In a public repository, Claude th
 
 ## Lock the main branch
 
-[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request whose checks have passed. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. If the name of a check changes, change it there too, or nothing can merge.
+[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request whose checks have passed. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
 
 ## Use a workflow in a repository
 

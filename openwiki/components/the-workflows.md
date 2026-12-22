@@ -35,7 +35,7 @@ Each workflow adds only the organization's choices. What the tools do is describ
 There are two forms of the same checks, because GitHub bills private repositories for each job, rounded up to a minute.
 
 - **A job for each kind** is the default. Results come sooner, and each kind has a name of its own.
-- **`one-job`** runs them one after the other in the job `all`. The order matters there. The kinds that only read files come first. The build, the types and the tests can run code from the pull request, and that code could change what a later kind sees. Each kind runs even if one before it failed.
+- **`one-job`** runs them one after the other in the job `all`. The order matters there. The kinds that only read files come first. The build, the types and the tests can run code from the pull request, and that code could change what a later step sees. Each step runs even if one before it failed.
 
 A kind that is added must go into both forms. A new push to a pull request ends the checks of the push before it. On `main` each commit keeps its own.
 
@@ -47,10 +47,7 @@ A kind that is added must go into both forms. A new push to a pull request ends 
 - **Two repositories are trusted:** this one and the common one. When a change moves to a commit on their `main`, the reviewer is told that it was reviewed there, and does not ask for its code.
 - **A draft has a group of its own.** Its run does nothing. In the same group it could cancel the run that starts when the draft is marked ready.
 - **The merge job is short.** It runs on the small runner, which GitHub stops after 15 minutes, so its `patience` ends before that.
-- **Private repositories are left out**, because GitHub bills each minute there. The jobs are skipped, and the session of the agent that wrote the change reviews it, with the settings in `land.toml`. The same goes for a review that did not happen, for example because the API credit is used up: the job fails then, and a session steps in.
-- **No kind of file waits for a person**, unless the caller names it under `by-hand`.
-- **It names its own checks when it looks after this repository**, because nobody calls it then.
-- **A change to a workflow, a lockfile or the rules for agents gets the strongest model**, because no person looks at it any more.
+- **Here a person merges.** The workflow also runs for this repository. No check is named in that case, and without all six the tool leaves the pull request open.
 
 ## branch-cleanup.yml
 
