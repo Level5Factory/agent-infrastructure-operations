@@ -78,7 +78,7 @@ jobs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
       # no review where a check has failed
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@df8d452f915e981eadeb388c1d9586ffe09b2965
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@15754b5431ef27fe8df2582a0f606585067e079a
         with:
           only-wait: true
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
@@ -88,10 +88,11 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@df8d452f915e981eadeb388c1d9586ffe09b2965
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@15754b5431ef27fe8df2582a0f606585067e079a
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          vendor: claude # whose key the next line gives
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           spec: ${{ inputs.spec }}
           rules: ${{ inputs.rules }}
           generated: "*openwiki/.claims/*" # the notes of the wiki tool, full of long hashes
@@ -127,7 +128,7 @@ jobs:
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@df8d452f915e981eadeb388c1d9586ffe09b2965
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@15754b5431ef27fe8df2582a0f606585067e079a
         with:
           checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
           by-hand: ${{ inputs.by-hand || 'none' }}
