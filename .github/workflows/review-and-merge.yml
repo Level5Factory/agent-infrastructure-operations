@@ -63,8 +63,9 @@ jobs:
   merge:
     needs: review
     if: needs.review.outputs.verdict == 'approve'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # this runner is stopped after 15 minutes, so the wait for the other checks ends before that
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     permissions:
       contents: write
       issues: write # so that the merge closes the issues that it names
@@ -77,3 +78,4 @@ jobs:
         with:
           checks: ${{ inputs.checks }}
           by-hand: ${{ inputs.by-hand }}
+          patience: "720"

@@ -21,8 +21,8 @@ jobs:
   tidy:
     # a pull request from a fork gets a token that may not delete; the daily run does its work
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: read

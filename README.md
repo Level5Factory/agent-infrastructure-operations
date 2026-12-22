@@ -70,6 +70,15 @@ jobs:
 
 A repository that has checks of its own names those above instead, for the kinds that they cover.
 
+In a private repository, GitHub [counts every job as at least a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing). So leave out the `push` lines there, and have all six kinds run in one job:
+
+```yaml
+    with:
+      one-job: true
+```
+
+That job is called `checks / all`. Name it for each of the six kinds in the workflow that merges. Public repositories pay nothing, and separate jobs show sooner what failed.
+
 **Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 
 ```yaml

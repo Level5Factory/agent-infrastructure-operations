@@ -1,6 +1,6 @@
-# The six kinds of check that automatic merging needs, each as a job of its own: build, types, tests, lint, secrets and
-# security.  Each looks at what is in the repository and passes if it finds none of its files.  Other repositories call it,
-# and it also looks after this one.
+# The six kinds of check that automatic merging needs: build, types, tests, lint, secrets and security.  Each is a job of
+# its own, or with one-job a step of a single one.  Each looks at what is in the repository and passes if it finds none of
+# its files.  Other repositories call it, and it also looks after this one.
 name: checks
 
 on:
@@ -18,17 +18,28 @@ on:
         description: What types and tests need besides their own tool, as pip takes it, one on each line.
         type: string
         default: ""
+      one-job:
+        description: Run all kinds one after the other in a single job called `all`. A private repository then pays for one job, not six.
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
 
 permissions: {}
 
+# a new push to a pull request ends the checks of the push before it.  A workflow may call this one for several versions of
+# Python, but two calls with the same version would cancel each other.
+concurrency:
+  group: checks-${{ github.workflow }}-${{ inputs.python-version }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   check:
     name: ${{ matrix.kind }}
+    if: ${{ !inputs.one-job }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: read
     strategy:
@@ -46,5 +57,59 @@ jobs:
       - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
         with:
           kind: ${{ matrix.kind }}
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}
+
+  all:
+    if: ${{ inputs.one-job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version || '3.13' }}
+      # the three that only read the files come first: the others can run code from the pull request, which could change what
+      # a later step sees
+      - name: secrets
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: secrets
+      - name: security
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: security
+          skip: ${{ inputs.skip }}
+      - name: lint
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: lint
+          skip: ${{ inputs.skip }}
+      - name: build
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: build
+          skip: ${{ inputs.skip }}
+      - name: types
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: types
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}
+      - name: tests
+        if: ${{ !cancelled() }}
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/check@297eea0a495e6a7f35215f725df4a8fbf2593020
+        with:
+          kind: tests
           skip: ${{ inputs.skip }}
           install: ${{ inputs.install }}
