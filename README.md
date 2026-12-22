@@ -32,7 +32,9 @@ rm -rf ~/.cache/ops && git clone -q --depth 1 --recurse-submodules --shallow-sub
 python3 ~/.cache/ops/common/tools/land.py finish NUMBER ANSWER --settings ~/.cache/ops/land.toml
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. `finish` then posts the review and merges. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. `finish` then posts the review and merges.
+
+If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. Every change to a file in `.github/workflows/` needs that, because the token that GitHub gives a workflow may not change those. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
 After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that names the files twice, because each way has its own settings: under `by-hand` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
 
@@ -45,7 +47,7 @@ Each repository tells its agents in `AGENTS.md`, because an agent there does not
 ```markdown
 ## Review and merge
 
-Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If no review came of that, or in a private repository, have it reviewed by a subagent and merge it with `land.py`, as in [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). Merge in no other way.
+Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open after the approval, if no review came of it, or in a private repository, finish it with `land.py`, as in [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). Merge in no other way.
 ```
 
 ## Lock the main branch

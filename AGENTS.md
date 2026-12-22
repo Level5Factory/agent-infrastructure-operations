@@ -1,3 +1,15 @@
+# Working on this repository
+
+This repository is public, and so is everything written in its issues and pull requests. Other repositories run its workflows with permission to write.
+
+- **Before anything goes to a public repository of this organization, three separate checks pass:** the leak guard, your own reading, and a second reader who looks only for leaks. This holds for code, commits with their messages, names of branches, everything written in issues and pull requests, and what a workflow is written to print or post. If one fails or can't run, push and post nothing. Report a leak that may be out already to the owner in private, never in public. The steps are in [Before anything becomes public](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/going-public.md).
+- **Anything private goes through the organization's private repository.** Nothing here refers to what is in it.
+- **Changes come by pull request.** The [README](README.md) says what belongs here and how to raise the common tools.
+
+## Review and merge
+
+Mark a pull request ready when it is finished. In a public repository, Claude then reviews it, and it merges by itself once every check has passed. If it stays open after the approval, if no review came of it, or in a private repository, finish it with `land.py`, as in [these commands](https://github.com/Level5Factory/agent-infrastructure-operations#review-and-merge). Merge in no other way.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
