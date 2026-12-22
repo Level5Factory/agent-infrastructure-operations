@@ -24,11 +24,17 @@ on:
 
 permissions: {}
 
+# a new push to a pull request ends the checks of the push before it
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   check:
     name: ${{ matrix.kind }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # the small runner costs a third; the other kinds need more tools or more memory
+    runs-on: ${{ contains(fromJSON('["build", "lint", "security"]'), matrix.kind) && 'ubuntu-slim' || 'ubuntu-latest' }}
+    timeout-minutes: 10
     permissions:
       contents: read
     strategy:

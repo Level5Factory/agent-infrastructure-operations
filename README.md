@@ -70,6 +70,8 @@ jobs:
 
 A repository that has checks of its own names those above instead, for the kinds that they cover.
 
+In a private repository, leave out the `push` lines. GitHub [counts every job as at least a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing) there, and this starts six. Public repositories pay nothing.
+
 **Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 
 ```yaml
