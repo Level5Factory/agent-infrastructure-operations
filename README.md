@@ -5,7 +5,7 @@ The public workflows that Level5Factory's repositories call, and this organizati
 | Workflow | What it does | When to call it |
 | --- | --- | --- |
 | [review-and-merge.yml](.github/workflows/review-and-merge.yml) | Has Claude review a pull request, and merges it when every check passes | On a pull request |
-| [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets and security | On a pull request, and on a push to `main` |
+| [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security and documentation | On a pull request, and on a push to `main` |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
 
@@ -72,7 +72,9 @@ jobs:
 
 A repository that has checks of its own names those above instead, for the kinds that they cover.
 
-In a private repository, GitHub [counts every job as at least a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing). So leave out the `push` lines there, and have all six kinds run in one job:
+The seventh kind, `docs`, checks the format of the repository's wiki, and passes where there is none. The merge does not ask for it by name, but like every check it stops the merge when it fails. How to write the wiki is in the [guide to documentation](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/documentation.md).
+
+In a private repository, GitHub [counts every job as at least a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing). So leave out the `push` lines there, and have all kinds run in one job:
 
 ```yaml
     with:

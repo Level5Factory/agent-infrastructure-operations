@@ -35,6 +35,6 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0 # zizmor: ignore[artipacked] -- it deletes with the credentials
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@43d04ddb23c13304098850e065a846da8d37a0a3
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@f2808bdbf79f82fdf6a1e8c1a90b9ba6373195b7
         with:
           dry-run: ${{ inputs.dry-run }}

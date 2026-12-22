@@ -18,6 +18,6 @@ jobs:
       pull-requests: read
       issues: write
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/main-guard@43d04ddb23c13304098850e065a846da8d37a0a3
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/main-guard@f2808bdbf79f82fdf6a1e8c1a90b9ba6373195b7
         with:
           note: Changes reach the default branch by pull request only.
