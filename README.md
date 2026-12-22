@@ -5,7 +5,7 @@ The public workflows that Level5Factory's repositories call, and this organizati
 | Workflow | What it does | When to call it |
 | --- | --- | --- |
 | [review-and-merge.yml](.github/workflows/review-and-merge.yml) | Has Claude review a pull request, and merges it when every check passes | On a pull request |
-| [scans.yml](.github/workflows/scans.yml) | Looks for secrets, for dependencies with known holes, and for unsafe workflows | On a pull request |
+| [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets and security | On a pull request, and on a push to `main` |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
 
@@ -31,6 +31,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  actions: read
   checks: read
   statuses: read
 jobs:
@@ -39,12 +40,12 @@ jobs:
     with:
       # the check that covers each kind, by the name that GitHub shows; one check may cover several
       checks: |
-        build: test
-        types: test
-        tests: test
-        lint: lint
-        secrets: scans / secrets
-        security: scans / security
+        build: checks / build
+        types: checks / types
+        tests: checks / tests
+        lint: checks / lint
+        secrets: checks / secrets
+        security: checks / security
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -52,18 +53,22 @@ jobs:
 
 It needs [one of the two secrets](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/review-and-merge.md#set-it-up). Nothing merges by itself until all six kinds are named. That guide also lists what always waits for a person.
 
-**Scans**, in a workflow of its own or beside the repository's other checks, but not in the one above, which does not count its own jobs:
+**Checks**, in a workflow of its own, because the one above does not count its own jobs. It runs what fits the files that it finds, and takes `skip`, `install` and `python-version` under `with:`.
 
 ```yaml
-name: scans
+name: checks
 on:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
-  scans:
-    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/scans.yml@main
+  checks:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/checks.yml@main
 ```
+
+A repository that has checks of its own names those above instead, for the kinds that they cover.
 
 **Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 

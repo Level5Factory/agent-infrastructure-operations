@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@0fc95ed6eebc1c99e783459b1e4b2248fe734913
+          fetch-depth: 0 # zizmor: ignore[artipacked] -- it deletes with the credentials
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/branch-cleanup@bcddcf61215f1fa354015de0abdb3b86039ad04e
         with:
           dry-run: ${{ inputs.dry-run }}
