@@ -32,13 +32,13 @@ In a session, this command does it, first with `start` and then with `finish`. R
 T="$(mktemp -d)" && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations "$T" && CODE_HOST=github python3 "$T/common/tools/land.py" start NUMBER --settings "$T/land.toml"
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For a change to the pages of a wiki, a small and cheap one is enough. `start` says which of these it is.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For any other change, one of medium size is enough. The smallest ones refuse good changes too, and each round after that costs more than a review. `start` says when it takes the strongest.
 
 Then run the command again with `finish NUMBER ANSWER` in place of `start NUMBER`. It posts the review and merges. In a public repository it first searches the review with the lists of private terms that your session has [set up](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/leaks.md#set-it-up).
 
 Each run leaves its clone in the temporary folder, and you can delete it afterwards.
 
-If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. That can be needed for a change to a file in `.github/workflows/`, because GitHub can refuse those to the token that it gives a workflow. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
+If the workflow approved a change and left it open, `finish NUMBER` without an `ANSWER` merges it. That can be needed for a change to a file in `.github/workflows/`, because GitHub can refuse those to the token that it gives a workflow. If the workflow left it open for a person, `finish` says why, and with which code it goes on after that person's yes. That needs `--where` too, which says where the yes can be found. `finish` posts it with the merge. If a repository gives the workflow `rules` or a `spec`, it needs the same ones in its `.github/land.toml`, because `finish` goes by an approval only if both name the same files. The [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/land.md) says what stops it.
 
 After two reverts for the same issue within 90 days, a person decides about the next change for it. No kind of file and no size waits for a person. A repository that wants that says so twice, because each way has its own settings: under `by-hand` and `max-lines` in its workflow, and in a `.github/land.toml`. A private one needs only the second:
 
@@ -47,7 +47,7 @@ person = ["default", "pyproject.toml"] # `default`: what runs checks, pins packa
 max_lines = 300                        # added and deleted ones together
 ```
 
-What you name takes the place of the usual files. So without `default`, only your own files wait.
+Only the files that you name wait. Add `default` to include what runs checks, pins packages or tells agents how to work.
 
 Each repository tells its agents in `AGENTS.md`, because an agent there does not read this page by itself:
 
