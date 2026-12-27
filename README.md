@@ -150,7 +150,7 @@ jobs:
     uses: Level5Factory/agent-infrastructure-operations/.github/workflows/code-scanning.yml@main
 ```
 
-It scans workflows, and Python where there is any. Name another language that needs no build under `with:`, as `languages: ruby`. A finding of the severity error, critical or high stops the merge, and needs no name under `checks`. Leave GitHub's own switch for CodeQL off, because it refuses the results of this workflow. More is in the [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/checks.md#githubs-own-code-scanning).
+It scans workflows, and Python where there is any. Name another language that needs no build under `with:`, as `languages: ruby`. A finding of the severity error, critical or high stops the merge. Add the line `code scanning: scan / scan` under `checks` of review and merge, so that nothing merges if the scan never started. Leave GitHub's own switch for CodeQL off, because it refuses the results of this workflow. More is in the [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/checks.md#githubs-own-code-scanning).
 
 **Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 
