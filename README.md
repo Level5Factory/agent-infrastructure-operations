@@ -6,6 +6,7 @@ The public workflows that Level5Factory's repositories call, how its agents revi
 | --- | --- | --- |
 | [review-and-merge.yml](.github/workflows/review-and-merge.yml) | In a public repository, has Claude review a pull request, and merges it when every check passes | On a pull request |
 | [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security and documentation | On a pull request, and on a push to `main` |
+| [code-scanning.yml](.github/workflows/code-scanning.yml) | In a public repository, has GitHub's CodeQL look for security faults | On a pull request, on a push to `main`, and once a week |
 | [reading.yml](.github/workflows/reading.yml) | In a public repository, has Claude read all of it for faults, and for documentation that does not fit the code | When you press its button |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
 | [main-guard.yml](.github/workflows/main-guard.yml) | Opens an issue when a push goes around pull requests | On a push to `main` |
@@ -130,6 +131,26 @@ In a private repository, GitHub [counts every job as at least a minute](https://
 ```
 
 That job is called `checks / all`. Name it for each of the six kinds in the workflow that merges. Public repositories pay nothing, and separate jobs show sooner what failed.
+
+**Code scanning**, in `.github/workflows/code-scanning.yml`, only in a public repository:
+
+```yaml
+name: code scanning
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 5 * * 2"
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    uses: Level5Factory/agent-infrastructure-operations/.github/workflows/code-scanning.yml@main
+```
+
+It scans workflows, and Python where there is any. Name another language that needs no build under `with:`, as `languages: ruby`. A finding of the severity error, critical or high stops the merge, and needs no name under `checks`. Leave GitHub's own switch for CodeQL off, because it refuses the results of this workflow. More is in the [guide](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/checks.md#githubs-own-code-scanning).
 
 **Branch clean-up**, in `.github/workflows/branch-cleanup.yml`:
 
