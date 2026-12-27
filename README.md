@@ -16,16 +16,16 @@ They look after this repository too. [`land.toml`](land.toml) holds the settings
 ## Which repository to call
 
 - **A repository of this organization calls the workflows here**, never the common repository directly. So a tool is chosen, set up and raised in one place.
-- **Anything private goes through this organization's private repository**: a workflow, a setting, a name or a rule that the public may not see. Nothing here refers to what is in it.
+- **Nothing private belongs here**: no workflow, setting, name or rule that the public may not see.
 
 ## Review and merge
 
 Every change merges once its checks and one review by Claude have passed on its last commit. A pull request from a fork waits for a person. Which of two ways reviews the others needs no setting:
 
-| | Where | Who pays |
-| --- | --- | --- |
-| 1. The workflow `review-and-merge.yml` | In public repositories, by itself, once a pull request is ready | The [API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) of the Claude plan. GitHub's runners are free there |
-| 2. The session of the agent that wrote the change | In private repositories, where GitHub bills each minute, and wherever the workflow ended without a review, for example because the credit is used up or the change needs more than 400,000 tokens | The Claude plan |
+| | Where |
+| --- | --- |
+| 1. The workflow `review-and-merge.yml` | In public repositories, by itself, once a pull request is ready |
+| 2. The session of the agent that wrote the change | In private repositories, and wherever the workflow ended without a review, for example because the change needs more than 400,000 tokens |
 
 In a session, this command does it, first with `start` and then with `finish`. Run it in a clone of the repository, once the pull request is ready and its checks have passed. `NUMBER` is that of the pull request:
 
@@ -33,7 +33,7 @@ In a session, this command does it, first with `start` and then with `finish`. R
 T="$(mktemp -d)" && git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Level5Factory/agent-infrastructure-operations "$T" && CODE_HOST=github python3 "$T/common/tools/land.py" start NUMBER --settings "$T/land.toml"
 ```
 
-`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have, because no person looks at it. For any other change, one of medium size is enough. The smallest ones refuse good changes too, and each round after that costs more than a review. `start` says when it takes the strongest.
+`start` says so if the workflow reviews already, or has done so. Otherwise it prints a task, and the file that the reviewer writes its answer to, which is `ANSWER`. Give the task to a subagent or a new session, word for word and with nothing added. For a change to what runs checks, pins packages or tells agents how to work, use the strongest model that you have. For any other change, one of medium size is enough. The smallest ones refuse good changes too, and each round after that costs more than a review. `start` says when it takes the strongest.
 
 Then run the command again with `finish NUMBER ANSWER` in place of `start NUMBER`. It posts the review and merges. In a public repository it first searches the review with the lists of private terms that your session has [set up](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/leaks.md#set-it-up).
 
@@ -60,7 +60,7 @@ Mark a pull request ready when it is finished. In a public repository, Claude th
 
 ## Lock the main branch
 
-[`rulesets/`](rulesets) holds rulesets for public repositories. Each lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
+[`rulesets/`](rulesets) holds rulesets for public repositories. Each lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. Agents never merge past a check. If a check never ends, ask a maintainer. If the name of a check changes, change it there too, or nothing can merge.
 
 ## Use a workflow in a repository
 
