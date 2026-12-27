@@ -1,58 +1,136 @@
-# Claude reviews each pull request, and it merges once the review and all checks pass.
+# Claude reviews a pull request, and it merges once the review and every named check pass.  Other repositories call it, and
+# it also looks after this one.  In a private repository it does nothing, unless `private` is set, and the agents' sessions do it:
+# see the README.
+# common/docs/review-and-merge.md says what happens to which pull request.
 name: review and merge
 
 on:
+  workflow_call:
+    inputs:
+      checks:
+        description: "The check that covers each of build, types, tests, lint, secrets and security, as `kind: name`, one on each line. Without all six, nothing merges by itself."
+        type: string
+        default: ""
+      by-hand:
+        description: Files that only a person may merge a change to, one pattern on each line. `default` stands for what runs checks, pins packages or tells agents how to work.
+        type: string
+        default: none
+      max-lines:
+        description: How many lines may change, added and deleted ones together, before a person has to merge it. Empty or `0` for any number.
+        type: string
+        default: ""
+      spec:
+        description: Files that say what the software must do, for the reviewer, one pattern on each line.
+        type: string
+        default: ""
+      rules:
+        description: Files with rules for agents besides AGENTS.md, CLAUDE.md and REVIEW.md, for the reviewer, one pattern on each line.
+        type: string
+        default: ""
+      max-tokens:
+        description: How many tokens a review may read and write in all. A change that is too large for that is not reviewed, and costs nothing.
+        type: string
+        default: "400000"
+      private:
+        description: Whether to review here in a private repository too, where GitHub bills every minute. Otherwise the agents' sessions review there.
+        type: boolean
+        default: false
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        description: A token for a Claude subscription. Give this or the other one.
+        required: false
+      ANTHROPIC_API_KEY:
+        description: A key for the Claude API.
+        required: false
+      PRIVATE_TERMS:
+        description: Words that must not become public, one on each line, for the leak guard on each review. Without it, the guard only looks for keys and tokens.
+        required: false
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
-permissions:
-  contents: read
+permissions: {}
 
+# a workflow that calls this one must not use the same group, or the two cancel each other
 concurrency:
-  group: review-and-merge-${{ github.event.pull_request.number }}
+  # a draft has a group of its own: its run does nothing, and must not cancel the one that starts when it is marked ready
+  group: review-and-merge-${{ github.event.pull_request.number }}${{ github.event.pull_request.draft && '-draft' || '' }}
   cancel-in-progress: true
+
+env:
+  OWN: | # the checks of this repository, which nobody names when it looks after itself
+    build: build
+    types: types
+    tests: tests
+    lint: lint
+    secrets: secrets
+    security: security
 
 jobs:
   review:
     # a pull request from a fork gets no secrets, so a person reviews it
-    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: >-
+      !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (inputs.private || !github.event.repository.private)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50 # 20 of them may go by before all checks have finished
     permissions:
       contents: read
       issues: read
       pull-requests: write
+      actions: read
+      checks: read
+      statuses: read
     outputs:
       verdict: ${{ steps.review.outputs.verdict }}
     steps:
+      # no review where a check has failed
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@7473661f412cad9700985f4a2ebd9b072d33e354
+        with:
+          only-wait: true
+          checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
+          patience: "1200"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
       - id: review
-        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@17553a40ce51e28a9669a7933653a99bd6a7db71
+        uses: Level5Factory/common-agent-infrastructure-operations/actions/review@7473661f412cad9700985f4a2ebd9b072d33e354
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          vendor: claude # whose key the next line gives
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          private-terms: ${{ secrets.PRIVATE_TERMS }}
+          spec: ${{ inputs.spec }}
+          rules: ${{ inputs.rules }}
+          generated: "*openwiki/.claims/*" # the notes of the wiki tool, full of long hashes
+          model: claude-sonnet-5-6
+          effort: medium
+          careful-effort: high # for what runs checks, pins packages or tells agents how to work, because no person looks at it
+          max-tokens: ${{ inputs.max-tokens || '400000' }} # nothing gives it when this repository looks after itself
+          # what is on the main branch there was reviewed there
+          trusted: |
+            Level5Factory/common-agent-infrastructure-operations
+            Level5Factory/agent-infrastructure-operations
 
   merge:
     needs: review
     if: needs.review.outputs.verdict == 'approve'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # this runner is stopped after 15 minutes, so the wait for the other checks ends before that
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     permissions:
       contents: write
       issues: write # so that the merge closes the issues that it names
       pull-requests: write
+      actions: read
       checks: read
       statuses: read
     steps:
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@17553a40ce51e28a9669a7933653a99bd6a7db71
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/merge@7473661f412cad9700985f4a2ebd9b072d33e354
         with:
-          checks: |
-            build: build
-            types: types
-            tests: tests
-            lint: lint
-            secrets: secrets
-            security: security
+          checks: ${{ inputs.checks || github.repository == 'Level5Factory/agent-infrastructure-operations' && env.OWN || '' }}
+          by-hand: ${{ inputs.by-hand || 'none' }}
+          max-lines: ${{ inputs.max-lines || '0' }}
+          method: squash
+          patience: "720"

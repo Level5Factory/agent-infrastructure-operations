@@ -1,23 +1,51 @@
-# The six kinds of check that automatic merging needs, each as a job of its own name.
+# The six kinds of check that automatic merging needs: build, types, tests, lint, secrets and security.  And docs, for the
+# format of the wiki.  Each is a job of its own, or with one-job they share a single one.  Each looks at what is in the
+# repository and passes if it finds none of its files.  Other repositories call it, and it also looks after this one.
 name: checks
 
 on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: The Python that runs the checks.
+        type: string
+        default: "3.13"
+      skip:
+        description: Files to leave out of every kind but secrets, one pattern on each line.
+        type: string
+        default: ""
+      install:
+        description: What types and tests need besides their own tool, as pip takes it, one on each line.
+        type: string
+        default: ""
+      one-job:
+        description: Run all kinds one after the other in a single job called `all`. A private repository then pays for one job, not seven.
+        type: boolean
+        default: false
+  pull_request:
   push:
     branches: [main]
-  pull_request:
 
-permissions:
-  contents: read
+permissions: {}
+
+# a new push to a pull request ends the checks of the push before it.  A workflow may call this one for several versions of
+# Python, but two calls with the same version would cancel each other.
+concurrency:
+  group: checks-${{ github.workflow }}-${{ inputs.python-version }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 
 jobs:
   check:
     name: ${{ matrix.kind }}
+    if: ${{ !inputs.one-job }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
-        kind: [build, types, tests, lint, secrets, security]
+        kind: [build, types, tests, lint, secrets, security, docs]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,7 +53,31 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.13"
-      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@17553a40ce51e28a9669a7933653a99bd6a7db71
+          python-version: ${{ inputs.python-version || '3.13' }}
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7473661f412cad9700985f4a2ebd9b072d33e354
         with:
           kind: ${{ matrix.kind }}
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}
+
+  all:
+    if: ${{ inputs.one-job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version || '3.13' }}
+      # the kinds that only read the files run first: the others can run code from the pull request.  One kind that fails
+      # doesn't stop the next
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/check@7473661f412cad9700985f4a2ebd9b072d33e354
+        with:
+          kind: all
+          skip: ${{ inputs.skip }}
+          install: ${{ inputs.install }}

@@ -1,0 +1,23 @@
+# Opens an issue when a push reaches the default branch without a merged pull request, or rewrites its history.  Other
+# repositories call it, and it also looks after this one.
+name: main guard
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  guard:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    steps:
+      - uses: Level5Factory/common-agent-infrastructure-operations/actions/main-guard@7473661f412cad9700985f4a2ebd9b072d33e354
+        with:
+          note: Changes reach the default branch by pull request only.

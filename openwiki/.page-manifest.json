@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/components/the-workflows.md": {
+      "pageVersion": "sha256:ef25b4b721c4cb01613605ba83660f8808dfba47a27a16084b8e79e03d4278c5",
+      "completedBy": "coding-agent",
+      "completedRunId": "7ddb3df0-a22e-4a56-bcc0-ac91b5fbe998",
+      "gitHead": "0b15f34fb8fc5bf0895265fafadaae57844a333a",
+      "sourceFingerprint": "sha256:d00d87c967c65e32240a717cf04a6194eea46ebc7055b38557b34e7317c15e3f"
+    },
+    "/openwiki/processes/how-a-call-runs.md": {
+      "pageVersion": "sha256:826ac46961dccc8d110662378f8fd87a88260653dc7dba60249453a97aa1143a",
+      "completedBy": "coding-agent",
+      "completedRunId": "7ddb3df0-a22e-4a56-bcc0-ac91b5fbe998",
+      "gitHead": "0b15f34fb8fc5bf0895265fafadaae57844a333a",
+      "sourceFingerprint": "sha256:d00d87c967c65e32240a717cf04a6194eea46ebc7055b38557b34e7317c15e3f"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:c781b39186f4c14de8d776ac362d44c8586e8deb825b7c0d6aa5e45c4438a677",
+      "completedBy": "coding-agent",
+      "completedRunId": "7ddb3df0-a22e-4a56-bcc0-ac91b5fbe998",
+      "gitHead": "0b15f34fb8fc5bf0895265fafadaae57844a333a",
+      "sourceFingerprint": "sha256:d00d87c967c65e32240a717cf04a6194eea46ebc7055b38557b34e7317c15e3f"
+    }
+  }
+}
