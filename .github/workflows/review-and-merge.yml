@@ -107,7 +107,7 @@ jobs:
           generated: "*openwiki/.claims/*" # the notes of the wiki tool, full of long hashes
           model: claude-sonnet-5-6
           effort: medium
-          careful-effort: high # for what runs checks, pins packages or tells agents how to work, because no person looks at it
+          careful-effort: high # for what runs checks, pins packages or tells agents how to work
           max-tokens: ${{ inputs.max-tokens || '400000' }} # nothing gives it when this repository looks after itself
           # what is on the main branch there was reviewed there
           trusted: |
