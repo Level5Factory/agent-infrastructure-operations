@@ -1,11 +1,13 @@
 # Agent infrastructure operations
 
-The public workflows that Level5Factory's repositories call, how its agents review and merge, and this organization's settings for both. Each one runs tools from [common-agent-infrastructure-operations](https://github.com/Level5Factory/common-agent-infrastructure-operations). That repository has more tools. Only the ones that are used here are listed.
+This is for Level5Factory's own repositories: the workflows that they share, and how a change there is reviewed and merged. The settings are this organization's, and may change without notice.
+
+**For a repository of your own**, use [common-agent-infrastructure-operations](https://github.com/Level5Factory/common-agent-infrastructure-operations). It holds the tools that these workflows run, and more of them, with a guide to each. They work in any repository.
 
 | Workflow | What it does | When to call it |
 | --- | --- | --- |
 | [review-and-merge.yml](.github/workflows/review-and-merge.yml) | In a public repository, has Claude review a pull request, and merges it when every check passes | On a pull request |
-| [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security and documentation | On a pull request, and on a push to `main` |
+| [checks.yml](.github/workflows/checks.yml) | Checks the build, types, tests, lint, secrets, security, documentation and copied files | On a pull request, and on a push to `main` |
 | [code-scanning.yml](.github/workflows/code-scanning.yml) | In a public repository, has GitHub's CodeQL look for security faults | On a pull request, on a push to `main`, and once a week |
 | [reading.yml](.github/workflows/reading.yml) | In a public repository, has Claude read all of it for faults, and for documentation that does not fit the code | When you press its button |
 | [branch-cleanup.yml](.github/workflows/branch-cleanup.yml) | Deletes branches that are done with, such as merged ones | When a pull request closes, and once a day |
@@ -121,7 +123,10 @@ jobs:
 
 A repository that has checks of its own names those above instead, for the kinds that they cover.
 
-The seventh kind, `docs`, checks the format of the repository's wiki, and passes where there is none. The merge does not ask for it by name, but like every check it stops the merge when it fails. How to write the wiki is in the [guide to documentation](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/documentation.md).
+Two more kinds run too. The merge does not ask for them by name, but like every check they stop it when they fail:
+
+- `docs` checks the format of the repository's wiki, and passes where there is none. How to write the wiki is in the [guide to documentation](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/documentation.md).
+- `copies` checks that each file named in `copies.toml` is as in its source, and passes where there is no such list. The [guide to shared files](https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/copies.md) says how to have one.
 
 In a private repository, GitHub [counts every job as at least a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing). So leave out the `push` lines there, and have all kinds run in one job:
 

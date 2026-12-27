@@ -103,7 +103,8 @@ jobs:
           api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           private-terms: ${{ secrets.PRIVATE_TERMS }}
           spec: ${{ inputs.spec }}
-          rules: ${{ inputs.rules }}
+          # the README here tells agents how to merge.  .github/land.toml names it too
+          rules: ${{ inputs.rules || github.repository == 'Level5Factory/agent-infrastructure-operations' && 'README.md' || '' }}
           generated: "*openwiki/.claims/*" # the notes of the wiki tool, full of long hashes
           model: claude-sonnet-5-6
           effort: medium
