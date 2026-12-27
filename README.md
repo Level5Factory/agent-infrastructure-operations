@@ -59,7 +59,7 @@ Mark a pull request ready when it is finished. In a public repository, Claude th
 
 ## Lock the main branch
 
-[`rulesets/`](rulesets) has a ruleset for each public repository. It lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
+[`rulesets/`](rulesets) holds rulesets for public repositories. Each lets changes into `main` only by a pull request that has passed the checks named there. An owner imports it under Settings > Rules > Rulesets > New ruleset > Import a ruleset. An owner can still merge a pull request past a check, for when GitHub never ends one. That is for the person, and agents must not use it. If the name of a check changes, change it there too, or nothing can merge.
 
 ## Use a workflow in a repository
 
