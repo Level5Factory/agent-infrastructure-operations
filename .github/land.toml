@@ -1,0 +1,2 @@
+# What differs here from land.toml at the top, which holds for every repository of this organization.
+rules = ["README.md"]  # it tells agents how to merge.  review-and-merge.yml names it too
